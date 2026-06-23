@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <h1>Campus<span>Eats</span></h1>
+        <a href="/home">Back to menu</a>
+    </div>
+    <div class="menu-wrap">
+        <div class="food-card" style="max-width:400px;">
+            <div class="food-name">Order #{{ order['id'] }}</div>
+            <div class="food-desc">Item: {{ order['item_name'] }}</div>
+            <div class="food-desc">Address: {{ order['address'] }}</div>
+            <div class="food-desc">Phone: {{ order['phone'] }}</div>
+        </div>
+    </div>
+</body>
+</html>

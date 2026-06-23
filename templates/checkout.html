@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="login-container">
+        <h2>Checkout</h2>
+        <div class="tagline">Ordering: {{ item_name }}</div>
+        <form method="POST" action="/place_order">
+            <input type="hidden" name="item_name" value="{{ item_name }}">
+            <input type="text" name="address" placeholder="Delivery address (hostel/room)"><br>
+            <input type="text" name="phone" placeholder="Phone number"><br>
+            <input type="submit" value="Place order">
+        </form>
+    </div>
+</body>
+</html>

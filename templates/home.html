@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CampusEats - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <h1>Campus<span>Eats</span></h1>
+        <a href="/logout">Logout ({{ name }})</a>
+    </div>
+
+    <div class="menu-wrap">
+	<h3>Today's Menu</h3>
+<form method="GET" action="/search" style="margin-bottom:18px;">
+    <input type="text" name="q" placeholder="Search menu..." style="padding:10px;border-radius:8px;border:1px solid #ddd;width:250px;">
+    <input type="submit" value="Search" style="padding:10px 16px;background-color:#1f1f1f;color:white;border:none;border-radius:8px;cursor:pointer;">
+</form>
+        <div class="menu-grid">
+            {% for item in menu_items %}
+            <div class="food-card">
+        <a href="/item/{{ item['id'] }}" style="text-decoration:none;color:inherit;"><div class="food-name">{{ item['item_name'] }}</div></a>       
+	 <div class="food-price">Rs. {{ item['price'] }}</div>
+                <div class="food-desc">{{ item['description'] }}</div>
+                <a href="/checkout/{{ item['item_name'] }}"><button>Add to cart</button></a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

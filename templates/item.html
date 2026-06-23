@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ item['item_name'] }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <h1>Campus<span>Eats</span></h1>
+        <a href="/home">Back to menu</a>
+    </div>
+
+    <div class="menu-wrap">
+        <div class="food-card" style="max-width:400px;">
+            <div class="food-name">{{ item['item_name'] }}</div>
+            <div class="food-price">Rs. {{ item['price'] }}</div>
+            <div class="food-desc">{{ item['description'] }}</div>
+        </div>
+
+        <h3 style="margin-top:24px;">Reviews</h3>
+        {% for r in reviews %}
+            <div class="food-card" style="margin-bottom:10px;">
+                <strong>{{ r['name'] }}</strong>
+                <p>{{ r['review_text'] | safe }}</p>
+            </div>
+        {% endfor %}
+
+        <h3 style="margin-top:24px;">Leave a review</h3>
+        <form method="POST" action="/add_review/{{ item['id'] }}">
+            <textarea name="review_text" rows="3" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;" placeholder="Write your review..."></textarea><br><br>
+            <input type="submit" value="Submit review" style="padding:10px 16px;background-color:#1f1f1f;color:white;border:none;border-radius:8px;cursor:pointer;">
+        </form>
+    </div>
+</body>
+</html>

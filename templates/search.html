@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <h1>Campus<span>Eats</span></h1>
+        <a href="/home">Back to menu</a>
+    </div>
+    <div class="menu-wrap">
+        <h3>Results for: {{ query }}</h3>
+        <div class="menu-grid">
+            {% for item in results %}
+            <div class="food-card">
+                <div class="food-name">{{ item['item_name'] }}</div>
+                <div class="food-price">Rs. {{ item['price'] }}</div>
+                <div class="food-desc">{{ item['description'] }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
